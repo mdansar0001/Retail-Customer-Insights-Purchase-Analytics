@@ -348,8 +348,8 @@ The findings are descriptive and based on the supplied dataset; they should not 
 
 # 👨‍💻 Author
 
-**[Your Name]**  
-*Add your role, portfolio, LinkedIn, and GitHub profile here.*
+**Md Ansar**  
+*Data Analyst, [LinkedIn](https://www.linkedin.com/in/md-ansar-329a30454/), and [GitHub](https://github.com/mdansar0001/)*
 
 ---
 
