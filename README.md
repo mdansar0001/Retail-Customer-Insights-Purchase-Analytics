@@ -1,2 +1,359 @@
-# Retail-Customer-Insights-Purchase-Analytics
-This project focuses on analyzing retail customer shopping behavior to uncover valuable insights into customer preferences, purchasing patterns, and spending habits.
+# 🛍️ Retail Customer Insights & Purchase Analytics
+
+**Turning shopping records into smarter retail decisions.** 📊✨
+
+<div align="center">
+
+### 🚀 Python + MySQL + Power BI Powered Retail Analytics Project
+
+An end-to-end customer analytics project exploring who customers are, what they buy, how they shop, and how retail teams can turn purchase data into actionable business insights.
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-Data_Analysis-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data_Processing-150458?logo=pandas&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-Business_Analysis-336791)
+![Dataset](https://img.shields.io/badge/Records-3%2C900-2F855A)
+
+</div>
+
+---
+
+# 🌍 Project Overview
+
+**Retail Customer Insights & Purchase Analytics** is a data analytics project built to transform customer shopping records into practical retail insights. It combines **Python data preparation and exploratory analysis**, **MySQL business queries**, and a **Power BI dashboard** to examine customer demographics, product categories, purchase amounts, discount usage, subscriptions, shipping choices, and review ratings.
+
+The source dataset contains **3,900 customer records and 18 original columns**. The workflow prepares the data, investigates shopping patterns, answers business questions with SQL, and presents selected customer and revenue metrics in Power BI.
+
+### The project has three core layers
+
+- **Python:** inspect, clean, transform, and explore customer shopping data.
+- **MySQL:** answer business questions using aggregations, subqueries, CTEs, conditional logic, and window functions.
+- **Power BI:** communicate customer and purchase trends through KPI cards, charts, and interactive slicers.
+
+---
+
+# 💡 Real-World Business Problem
+
+Retail businesses collect information about customer purchases, product categories, discounts, payment methods, shipping preferences, and satisfaction. However, raw records do not automatically explain the patterns behind customer behavior.
+
+Retail teams need to understand questions such as:
+
+- Which customer groups contribute the most revenue?
+- Do subscribed customers have different spending patterns from non-subscribers?
+- Which products receive the highest average review ratings?
+- Which products have the highest proportion of discounted purchases?
+- How can customers be segmented using previous purchase history?
+- How does revenue vary across age groups and product categories?
+
+This project explores these questions through data cleaning, SQL analysis, and interactive reporting.
+
+---
+
+# 🧠 Analytical Solution
+
+### 1️⃣ Data Preparation with Python
+
+Pandas and NumPy are used to inspect the dataset, review missing values, standardize column names, engineer age and purchase-frequency features, and explore numerical distributions and potential outliers.
+
+### 2️⃣ Business Analysis with MySQL
+
+The prepared customer data is loaded into a MySQL table named `customer`. SQL queries investigate revenue, review ratings, shipping preferences, discount usage, subscription behavior, product popularity, and customer segments.
+
+### 3️⃣ Interactive Reporting with Power BI
+
+The supplied Power BI report brings customer and purchasing metrics together with KPI cards, subscription analysis, category visuals, age-group comparisons, and interactive filters.
+
+---
+
+# ✨ Key Features
+
+## 🧹 Python Data Cleaning & Feature Engineering
+
+The Python analysis includes:
+
+- Dataset inspection, column information, descriptive statistics, and missing-value checks.
+- Handling **37 missing values** in `Review Rating` using the dataset-wide median value (3.8).
+- Standardizing column names to lowercase with underscores and renaming `purchase_amount_(usd)` to `purchase_amount`.
+- Creating `age_group` using `pandas.qcut` with four quartile-based labels: `young_Adult`, `Adult`, `Middle_Age`, and `Senior`.
+- Mapping purchase-frequency labels to an approximate day count in `purchase_frequency_days`.
+- Comparing `discount_applied` and `promo_code_used`; the fields match in the source data, so `promo_code_used` is dropped in the preparation workflow.
+- Inspecting IQR-based outliers and demonstrating a capped copy of numeric columns.
+- Loading the prepared DataFrame into MySQL with SQLAlchemy and PyMySQL.
+
+The full exported analysis is available in [`Customer_Insights/Customer_Insights.md`](Customer_Insights/Customer_Insights.md), with its chart outputs stored alongside it.
+
+## 🧮 MySQL Business Analysis
+
+The SQL script includes **10 business questions** covering customer revenue, discounts, product ratings, shipping, subscriptions, segmentation, and age-group contribution.
+
+| # | Business question | SQL concepts |
+|---|---|---|
+| 01 | What is the total revenue generated by male and female customers? | `GROUP BY`, `SUM()` |
+| 02 | Which customers used a discount but still spent at least the average purchase amount? | Subquery, filtering, `AVG()` |
+| 03 | Which five products have the highest average review rating? | `GROUP BY`, `AVG()`, sorting, `LIMIT` |
+| 04 | How do average purchase amounts compare between standard and express shipping? | Filtering, `GROUP BY`, `AVG()` |
+| 05 | Do subscribed customers spend more? Compare customer count, average spend, and total revenue. | `COUNT()`, `AVG()`, `SUM()` |
+| 06 | Which five products have the highest percentage of purchases with discounts applied? | `CASE`, conditional aggregation |
+| 07 | How many customers belong to the new, returning, and loyal segments? | CTE, `CASE` |
+| 08 | What are the top three most purchased products within each category? | CTE, `ROW_NUMBER()` |
+| 09 | Among repeat buyers with more than five previous purchases, how many are subscribed and non-subscribed? | Filtering, `GROUP BY`, `COUNT()` |
+| 10 | What is the revenue contribution of each age group? | `GROUP BY`, `SUM()` |
+
+### Customer Segmentation Logic
+
+The SQL query uses `previous_purchases` to assign customer segments:
+
+| Segment | Rule |
+|---|---|
+| **New** | `previous_purchases = 1` |
+| **Returning** | `previous_purchases` between `2` and `10` |
+| **Loyal** | All remaining values under the query's `CASE` rule |
+
+## 📊 Power BI Customer Behavior Dashboard
+
+The Power BI report is included as [`Customer_Insights/Retail-Customer-Insights-Purchase-Analytics.pbix`](Customer_Insights/Retail-Customer-Insights-Purchase-Analytics.pbix).
+
+### Dashboard preview
+
+<div align="center">
+
+![Power BI Customer Behavior Dashboard Preview](Customer_Insights/power_bi_dashboard_preview.png)
+
+<sub>Static preview recreated from the provided CSV data and the visual layout in the supplied PBIX. GitHub cannot render an interactive Power BI report directly in a README.</sub>
+
+<br>
+
+**[⬇️ Download the Power BI Dashboard (.pbix)](Customer_Insights/Retail-Customer-Insights-Purchase-Analytics.pbix)**
+
+</div>
+
+### KPI cards
+
+- Total customer records
+- Average purchase amount
+- Average review rating
+
+### Dashboard visuals
+
+- Customer distribution by subscription status
+- Revenue by product category
+- Sales by category
+- Revenue by age group
+- Customer count by age group
+
+### Interactive slicers
+
+- Subscription status
+- Gender
+- Product category
+- Shipping type
+
+**Important report note:** In the supplied PBIX, the visual titled `SALES BY CATEGORY` is configured with `SUM(customer_id)`. If the intended metric is number of purchases, change this aggregation to `COUNT(customer_id)` in Power BI Desktop. The preview reflects the aggregation currently saved in the report.
+
+Open the `.pbix` file in **Microsoft Power BI Desktop** to use the report interactively. The `.pbix` is a downloadable project file; it is not an online hosted dashboard.
+
+---
+
+# 📈 Exploratory Data Analysis Gallery
+
+The exported Python analysis includes the following visual investigations. Each image is stored in the `Customer_Insights/` folder and is also referenced by the exported analysis document.
+
+### 🛍️ Product, location & payment patterns
+
+<div align="center">
+
+**Orders by Product Category**
+
+<img src="Customer_Insights/orders_by_product_category.png" alt="Orders by product category" width="78%">
+
+**Top 10 States by Purchase Count**
+
+<img src="Customer_Insights/top_10_states_by_purchase_count.png" alt="Top ten states by purchase count" width="78%">
+
+**Orders by Payment Method**
+
+<img src="Customer_Insights/orders_by_payment_method.png" alt="Orders by payment method" width="78%">
+
+</div>
+
+### 🚚 Shipping behavior
+
+<div align="center">
+
+**Orders by Shipping Type**
+
+<img src="Customer_Insights/shipping_orders_by_type.png" alt="Number of orders by shipping type" width="78%">
+
+**Purchase Share by Shipping Type**
+
+<img src="Customer_Insights/purchase_share_by_shipping_type.png" alt="Percentage of purchases by shipping type" width="78%">
+
+</div>
+
+### 🛒 Purchase frequency & spending
+
+<div align="center">
+
+**Total Purchase Amount by Purchase Frequency**
+
+<img src="Customer_Insights/total_purchase_amount_by_frequency.png" alt="Total purchase amount grouped by purchase frequency" width="78%">
+
+**Purchase Frequency in Days — Distribution**
+
+<img src="Customer_Insights/purchase_frequency_days_distribution.png" alt="Distribution of mapped purchase frequency in days" width="78%">
+
+**Previous Purchases — Distribution**
+
+<img src="Customer_Insights/previous_purchases_distribution.png" alt="Distribution of previous purchases per customer" width="78%">
+
+</div>
+
+### ⭐ Customer ratings & outlier analysis
+
+<div align="center">
+
+**Average Review Rating by Category**
+
+<img src="Customer_Insights/average_review_rating_by_category.png" alt="Average review rating by product category" width="78%">
+
+**Purchase Frequency — Outlier Check**
+
+<img src="Customer_Insights/purchase_frequency_days_outlier_boxplot.png" alt="Box plot of purchase frequency days" width="78%">
+
+**Purchase Amount — Outlier Check**
+
+<img src="Customer_Insights/purchase_amount_outlier_boxplot.png" alt="Box plot of purchase amount" width="78%">
+
+**Review Rating — Outlier Check**
+
+<img src="Customer_Insights/review_rating_outlier_boxplot.png" alt="Box plot of review rating" width="78%">
+
+</div>
+
+---
+
+# 🧩 Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data manipulation | Pandas, NumPy |
+| Exploratory visualization | Matplotlib, Seaborn |
+| Database | MySQL |
+| Python–SQL connection | SQLAlchemy, PyMySQL |
+| Business intelligence | Microsoft Power BI Desktop |
+| Query language | SQL |
+
+---
+
+# 🏗️ Project Workflow
+
+```text
+Customer Shopping Dataset (CSV)
+              ↓
+     Python Data Exploration
+              ↓
+ Data Cleaning & Feature Engineering
+              ↓
+       Prepared Customer Data
+              ↓
+   Load Data into MySQL Database
+              ↓
+    SQL Business Question Analysis
+              ↓
+      Power BI Report & KPIs
+              ↓
+       Retail Customer Insights
+```
+
+---
+
+# 📦 Repository Structure
+
+```text
+Retail-Customer-Insights-Purchase-Analytics/
+│
+├── README.md
+├── customer_shopping_behavior.csv
+├── Retail-Customer-Insights-Purchase-Analytics.sql
+│
+└── Customer_Insights/
+    ├── Customer_Insights.md
+    ├── Retail-Customer-Insights-Purchase-Analytics.pbix
+    ├── power_bi_dashboard_preview.png
+    ├── shipping_orders_by_type.png
+    ├── top_10_states_by_purchase_count.png
+    ├── orders_by_product_category.png
+    ├── orders_by_payment_method.png
+    ├── total_purchase_amount_by_frequency.png
+    ├── average_review_rating_by_category.png
+    ├── purchase_share_by_shipping_type.png
+    ├── purchase_frequency_days_distribution.png
+    ├── previous_purchases_distribution.png
+    ├── purchase_frequency_days_outlier_boxplot.png
+    ├── purchase_amount_outlier_boxplot.png
+    └── review_rating_outlier_boxplot.png
+```
+
+---
+
+# 🚀 Getting Started
+
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/Retail-Customer-Insights-Purchase-Analytics.git
+cd Retail-Customer-Insights-Purchase-Analytics
+```
+
+## 2. Explore the Python analysis
+
+Open [`Customer_Insights/Customer_Insights.md`](Customer_Insights/Customer_Insights.md) to review the exported data preparation and exploratory analysis, or convert the analysis into a Jupyter Notebook for an executable workflow.
+
+Python packages used in the analysis include:
+
+```bash
+pip install pandas numpy matplotlib seaborn sqlalchemy pymysql
+```
+
+## 3. Set up the MySQL database
+
+Create the database and table by following the preparation workflow in the analysis. Then open and execute [`Retail-Customer-Insights-Purchase-Analytics.sql`](Retail-Customer-Insights-Purchase-Analytics.sql) in MySQL Workbench or another MySQL client.
+
+Update your local database connection settings before running Python. Keep passwords and other credentials in environment variables; do not commit them to GitHub.
+
+## 4. Open the Power BI report
+
+Download and open [`Customer_Insights/Retail-Customer-Insights-Purchase-Analytics.pbix`](Customer_Insights/Retail-Customer-Insights-Purchase-Analytics.pbix) using **Microsoft Power BI Desktop**. If Power BI prompts for a data source or credentials, configure the connection for your local environment.
+
+---
+
+# 🎯 Business Value
+
+The workflow demonstrates how raw retail records can be turned into information that may help teams:
+
+- Understand customer groups and purchase behavior.
+- Compare spending and revenue contributions.
+- Review product-category and payment preferences.
+- Examine shipping choices and discount usage.
+- Identify customer segments for retention analysis.
+- Communicate findings through a visual reporting layer.
+
+The findings are descriptive and based on the supplied dataset; they should not be interpreted as causal conclusions or forecasts.
+
+---
+
+# 👨‍💻 Author
+
+**[Your Name]**  
+*Add your role, portfolio, LinkedIn, and GitHub profile here.*
+
+---
+
+# ⭐ Support the Project
+
+If you find this project useful, consider giving the repository a ⭐, sharing feedback, or suggesting an improvement.
+

@@ -1872,7 +1872,7 @@ plt.show()
 
 
     
-![png](output_23_0.png)
+![png](shipping_orders_by_type.png)
     
 
 
@@ -1894,7 +1894,7 @@ plt.show()
 
 
     
-![png](output_24_0.png)
+![png](top_10_states_by_purchase_count.png)
     
 
 
@@ -1915,7 +1915,7 @@ plt.show()
 
 
     
-![png](output_25_0.png)
+![png](orders_by_product_category.png)
     
 
 
@@ -1934,7 +1934,7 @@ plt.show()
 
 
     
-![png](output_26_0.png)
+![png](orders_by_payment_method.png)
     
 
 
@@ -1954,7 +1954,7 @@ plt.show()
 
 
     
-![png](output_27_0.png)
+![png](total_purchase_amount_by_frequency.png)
     
 
 
@@ -1973,7 +1973,7 @@ plt.show()
 
 
     
-![png](output_28_0.png)
+![png](average_review_rating_by_category.png)
     
 
 
@@ -1993,7 +1993,7 @@ plt.show()
 
 
     
-![png](output_29_0.png)
+![png](purchase_share_by_shipping_type.png)
     
 
 
@@ -2008,7 +2008,7 @@ plt.show()
 
 
     
-![png](output_30_0.png)
+![png](purchase_frequency_days_distribution.png)
     
 
 
@@ -2023,7 +2023,7 @@ plt.show()
 
 
     
-![png](output_31_0.png)
+![png](previous_purchases_distribution.png)
     
 
 
@@ -2037,7 +2037,7 @@ plt.show()
 
 
     
-![png](output_32_0.png)
+![png](purchase_frequency_days_outlier_boxplot.png)
     
 
 
@@ -2066,7 +2066,7 @@ plt.show()
 
 
     
-![png](output_34_0.png)
+![png](purchase_amount_outlier_boxplot.png)
     
 
 
@@ -2095,7 +2095,7 @@ plt.show()
 
 
     
-![png](output_36_0.png)
+![png](review_rating_outlier_boxplot.png)
     
 
 
@@ -2139,14 +2139,18 @@ from sqlalchemy import create_engine
 ```python
 from sqlalchemy import create_engine
 
-username = "root"
-password = "12345"
-host = "localhost"
-port = "3306"
-database = "customer_behavior"
+import os
+from sqlalchemy import create_engine
+
+# Set these variables in your local environment; do not commit credentials.
+username = os.getenv("MYSQL_USER", "root")
+password = os.environ["MYSQL_PASSWORD"]
+host = os.getenv("MYSQL_HOST", "localhost")
+port = os.getenv("MYSQL_PORT", "3306")
+database = os.getenv("MYSQL_DATABASE", "customer_behavior")
 
 engine = create_engine(
-    f"mysql+pymysql://{"root"}:{12345}@{"localhost"}:{3306}/{"customer_behavior"}"
+    f"mysql+pymysql://{username}:{password}@{host}:{port}/{database}"
 )
 ```
 
